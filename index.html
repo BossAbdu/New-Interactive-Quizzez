@@ -1,123 +1,144 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SYNAPLINGO Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Picture Quiz</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:20px;background:#07182b;color:#17202b;font-family:Arial,sans-serif}
-main{max-width:760px;margin:auto}
-header{text-align:center;color:#e8bd45;margin:20px 0}
-header h1{font-size:32px}
-.card{background:white;padding:22px;border-radius:16px;margin:18px 0}
-input[type=text]{width:100%;padding:13px;border:1px solid #aaa;border-radius:8px;font-size:16px}
-button{background:#e8bd45;color:#07182b;border:0;padding:13px 20px;border-radius:9px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:12px}
-.question{border:1px solid #ddd;border-radius:12px;padding:15px;margin:18px 0}
-.question img{width:100%;max-width:420px;display:block;margin:0 auto 15px;border-radius:8px}
-.question h3{font-size:18px}
-.option{display:block;border:1px solid #ccc;border-radius:9px;padding:12px;margin:9px 0;cursor:pointer}
-.option:has(input:checked){background:#fff4cf;border-color:#d6a82e}
-#quiz,#result{display:none}
+body{margin:0;padding:20px;background:#eef2f7;font-family:Arial,sans-serif;text-align:center;color:#172033}
+h1{color:#142b4a}
+.quiz{max-width:600px;margin:25px auto;background:white;padding:15px;border-radius:15px;box-shadow:0 3px 14px #0002}
+.picture{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden}
+.picture img{width:100%;height:100%;display:block}
+.choice{position:absolute;background:transparent;border:2px solid transparent;border-radius:12px;cursor:pointer}
+.choice.selected{background:#27ae6040;border:4px solid #13a05b}
+.choice:focus-visible{outline:3px solid #1677ff}
+#result{font-size:22px;font-weight:bold;margin:20px}
+button#submit{background:#1769aa;color:white;border:0;border-radius:10px;padding:15px 35px;font-size:18px;cursor:pointer}
+#submit:disabled{background:#777}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <div>✿ SYNAPLINGO</div>
-  <h1>INTERACTIVE QUIZ</h1>
-  <p>Choose the correct answer for each question.</p>
-</header>
 
-<section class="card" id="start">
-  <h2>Enter your name</h2>
-  <input id="studentName" type="text" maxlength="60" placeholder="Your name">
-  <button onclick="startQuiz()">Start Quiz</button>
-</section>
+<h1>Interactive Picture Quiz</h1>
+<p>Click the correct answer directly on each picture.</p>
 
-<section class="card" id="quiz">
-  <h2 id="welcome"></h2>
-  <form id="quizForm">
+<div id="quiz"></div>
 
-    <div class="question">
-      <img src="https://raw.githubusercontent.com/BossAbdu/New-Interactive-Quizzez/main/Gemini_Generated_Image%20(4).jpeg" alt="German supermarket quiz">
-      <h3>1. You are at the billing counter and the cashier asks: “Kassenbon?” What is the cashier asking for?</h3>
-      <label class="option"><input type="radio" name="q1" value="A"> A) Shopping bag</label>
-      <label class="option"><input type="radio" name="q1" value="B"> B) Receipt / Bill</label>
-      <label class="option"><input type="radio" name="q1" value="C"> C) Cash or Card?</label>
-      <label class="option"><input type="radio" name="q1" value="D"> D) Membership card</label>
-    </div>
-
-    <div class="question">
-      <img src="https://raw.githubusercontent.com/BossAbdu/New-Interactive-Quizzez/main/Gemini_Generated_Image%20(3).jpeg" alt="German language quiz">
-      <h3>2. How do you say “I am 22 years old” in German?</h3>
-      <label class="option"><input type="radio" name="q2" value="A"> A) Ich bin 22 Jahre</label>
-      <label class="option"><input type="radio" name="q2" value="B"> B) Ich habe 22 Jahre</label>
-      <label class="option"><input type="radio" name="q2" value="C"> C) Ich bin 22 Jahre alt</label>
-    </div>
-
-    <div class="question">
-      <img src="https://raw.githubusercontent.com/BossAbdu/New-Interactive-Quizzez/main/Gemini_Generated_Image%20(2).jpeg" alt="PFAND quiz">
-      <h3>3. What does PFAND mean?</h3>
-      <label class="option"><input type="radio" name="q3" value="A"> A) Refundable deposit</label>
-      <label class="option"><input type="radio" name="q3" value="B"> B) Extra tax / fine</label>
-      <label class="option"><input type="radio" name="q3" value="C"> C) Store membership card</label>
-    </div>
-        <button type="submit">Submit Answers</button>
-  </form>
-</section>
-
-<section class="card" id="result">
-  <h2>Quiz Completed!</h2>
-  <h3 id="score"></h3>
-  <div id="details"></div>
-</section>
-
-</main>
+<button id="submit">Submit Answers</button>
+<div id="result"></div>
 
 <script>
-let student="";
-
-function startQuiz(){
-  student=document.getElementById("studentName").value.trim();
-  if(!student){
-    alert("Please enter your name.");
-    return;
-  }
-  document.getElementById("start").style.display="none";
-  document.getElementById("quiz").style.display="block";
-  document.getElementById("welcome").textContent="Good luck, "+student+"!";
+const questions = [
+{
+ image:"https://raw.githubusercontent.com/BossAbdu/New-Interactive-Quizzez/main/Gemini_Generated_Image%20(4).jpeg",
+ answer:"B",
+ options:[
+  ["A",66.0,7.0],
+  ["B",73.3,7.0],
+  ["C",80.5,7.0],
+  ["D",87.7,7.0]
+ ],
+ left:16.5,
+ width:67
+},
+{
+ image:"https://raw.githubusercontent.com/BossAbdu/New-Interactive-Quizzez/main/Gemini_Generated_Image%20(3).jpeg",
+ answer:"C",
+ options:[
+  ["A",59.0,8.5],
+  ["B",70.0,8.5],
+  ["C",81.0,8.5]
+ ],
+ left:9.5,
+ width:81
+},
+{
+ image:"https://raw.githubusercontent.com/BossAbdu/New-Interactive-Quizzez/main/Gemini_Generated_Image%20(2).jpeg",
+ answer:"A",
+ options:[
+  ["A",80.0,7.0],
+  ["B",87.2,7.0],
+  ["C",94.4,5.5]
+ ],
+ left:13,
+ width:74
 }
+];
 
-document.getElementById("quizForm").addEventListener("submit",function(e){
-  e.preventDefault();
+let answers = {};
+let submitted = false;
 
-  const answers={q1:"B",q2:"C",q3:"A"};
-  const explanations={
-    q1:"B) Receipt / Bill",
-    q2:"C) Ich bin 22 Jahre alt",
-    q3:"A) Refundable deposit"
-  };
+const quiz = document.getElementById("quiz");
 
-  let marks=0;
-  let output="";
+questions.forEach((q,index)=>{
+ const card=document.createElement("div");
+ card.className="quiz";
 
-  for(let i=1;i<=3;i++){
-    const selected=document.querySelector('input[name="q'+i+'"]:checked');
-    const key="q"+i;
+ const picture=document.createElement("div");
+ picture.className="picture";
 
-    if(selected && selected.value===answers[key]){
-      marks++;
-      output+="<p>Question "+i+": <strong style='color:green'>Correct</strong></p>";
-    }else{
-      output+="<p>Question "+i+": <strong style='color:red'>Wrong / Not answered</strong><br>Correct answer: "+explanations[key]+"</p>";
-    }
-  }
+ const img=document.createElement("img");
+ img.src=q.image;
+ img.alt="Quiz question "+(index+1);
+ picture.appendChild(img);
 
-  document.getElementById("quiz").style.display="none";
-  document.getElementById("result").style.display="block";
-  document.getElementById("score").textContent=student+" — Your score: "+marks+" / 3";
-  document.getElementById("details").innerHTML=output;
+ q.options.forEach(opt=>{
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.className="choice";
+  btn.setAttribute("aria-label","Question "+(index+1)+", option "+opt[0]);
+  btn.style.top=opt[1]+"%";
+  btn.style.height=opt[2]+"%";
+  btn.style.left=q.left+"%";
+  btn.style.width=q.width+"%";
+
+  btn.addEventListener("click",()=>{
+   if(submitted)return;
+   answers[index]=opt[0];
+   picture.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
+   btn.classList.add("selected");
+  });
+
+  picture.appendChild(btn);
+ });
+
+ card.innerHTML="<h3>Question "+(index+1)+"</h3>";
+ card.appendChild(picture);
+ quiz.appendChild(card);
+});
+
+document.getElementById("submit").addEventListener("click",()=>{
+ if(submitted)return;
+
+ if(Object.keys(answers).length!==questions.length){
+  alert("Please answer all questions first.");
+  return;
+ }
+
+ let score=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.answer)score++;
+ });
+
+ submitted=true;
+ document.getElementById("result").textContent=
+  "Your Score: "+score+" / "+questions.length;
+
+ document.getElementById("submit").disabled=true;
+
+ questions.forEach((q,i)=>{
+  const picture=quiz.children[i].querySelector(".picture");
+  picture.querySelectorAll(".choice").forEach(btn=>{
+   btn.disabled=true;
+   if(btn.getAttribute("aria-label").endsWith("option "+q.answer)){
+    btn.style.border="4px solid #13a05b";
+    btn.style.background="#27ae6040";
+   }
+  });
+ });
 });
 </script>
 </body>
