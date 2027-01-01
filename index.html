@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNAPLINGO Quiz</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#07182b;color:#17202b;font-family:Arial,sans-serif}
+main{max-width:760px;margin:auto}
+header{text-align:center;color:#e8bd45;margin:20px 0}
+header h1{font-size:32px}
+.card{background:white;padding:22px;border-radius:16px;margin:18px 0}
+input[type=text]{width:100%;padding:13px;border:1px solid #aaa;border-radius:8px;font-size:16px}
+button{background:#e8bd45;color:#07182b;border:0;padding:13px 20px;border-radius:9px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:12px}
+.question{border:1px solid #ddd;border-radius:12px;padding:15px;margin:18px 0}
+.question img{width:100%;max-width:420px;display:block;margin:0 auto 15px;border-radius:8px}
+.question h3{font-size:18px}
+.option{display:block;border:1px solid #ccc;border-radius:9px;padding:12px;margin:9px 0;cursor:pointer}
+.option:has(input:checked){background:#fff4cf;border-color:#d6a82e}
+#quiz,#result{display:none}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>✿ SYNAPLINGO</div>
+  <h1>INTERACTIVE QUIZ</h1>
+  <p>Choose the correct answer for each question.</p>
+</header>
+
+<section class="card" id="start">
+  <h2>Enter your name</h2>
+  <input id="studentName" type="text" maxlength="60" placeholder="Your name">
+  <button onclick="startQuiz()">Start Quiz</button>
+</section>
+
+<section class="card" id="quiz">
+  <h2 id="welcome"></h2>
+  <form id="quizForm">
+
+    <div class="question">
+      <img src="https://raw.githubusercontent.com/BossAbdu/New-Interactive-Quizzez/main/Gemini_Generated_Image%20(4).jpeg" alt="German supermarket quiz">
+      <h3>1. You are at the billing counter and the cashier asks: “Kassenbon?” What is the cashier asking for?</h3>
+      <label class="option"><input type="radio" name="q1" value="A"> A) Shopping bag</label>
+      <label class="option"><input type="radio" name="q1" value="B"> B) Receipt / Bill</label>
+      <label class="option"><input type="radio" name="q1" value="C"> C) Cash or Card?</label>
+      <label class="option"><input type="radio" name="q1" value="D"> D) Membership card</label>
+    </div>
+
+    <div class="question">
+      <img src="https://raw.githubusercontent.com/BossAbdu/New-Interactive-Quizzez/main/Gemini_Generated_Image%20(3).jpeg" alt="German language quiz">
+      <h3>2. How do you say “I am 22 years old” in German?</h3>
+      <label class="option"><input type="radio" name="q2" value="A"> A) Ich bin 22 Jahre</label>
+      <label class="option"><input type="radio" name="q2" value="B"> B) Ich habe 22 Jahre</label>
+      <label class="option"><input type="radio" name="q2" value="C"> C) Ich bin 22 Jahre alt</label>
+    </div>
+
+    <div class="question">
+      <img src="https://raw.githubusercontent.com/BossAbdu/New-Interactive-Quizzez/main/Gemini_Generated_Image%20(2).jpeg" alt="PFAND quiz">
+      <h3>3. What does PFAND mean?</h3>
+      <label class="option"><input type="radio" name="q3" value="A"> A) Refundable deposit</label>
+      <label class="option"><input type="radio" name="q3" value="B"> B) Extra tax / fine</label>
+      <label class="option"><input type="radio" name="q3" value="C"> C) Store membership card</label>
+    </div>
+        <button type="submit">Submit Answers</button>
+  </form>
+</section>
+
+<section class="card" id="result">
+  <h2>Quiz Completed!</h2>
+  <h3 id="score"></h3>
+  <div id="details"></div>
+</section>
+
+</main>
+
+<script>
+let student="";
+
+function startQuiz(){
+  student=document.getElementById("studentName").value.trim();
+  if(!student){
+    alert("Please enter your name.");
+    return;
+  }
+  document.getElementById("start").style.display="none";
+  document.getElementById("quiz").style.display="block";
+  document.getElementById("welcome").textContent="Good luck, "+student+"!";
+}
+
+document.getElementById("quizForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const answers={q1:"B",q2:"C",q3:"A"};
+  const explanations={
+    q1:"B) Receipt / Bill",
+    q2:"C) Ich bin 22 Jahre alt",
+    q3:"A) Refundable deposit"
+  };
+
+  let marks=0;
+  let output="";
+
+  for(let i=1;i<=3;i++){
+    const selected=document.querySelector('input[name="q'+i+'"]:checked');
+    const key="q"+i;
+
+    if(selected && selected.value===answers[key]){
+      marks++;
+      output+="<p>Question "+i+": <strong style='color:green'>Correct</strong></p>";
+    }else{
+      output+="<p>Question "+i+": <strong style='color:red'>Wrong / Not answered</strong><br>Correct answer: "+explanations[key]+"</p>";
+    }
+  }
+
+  document.getElementById("quiz").style.display="none";
+  document.getElementById("result").style.display="block";
+  document.getElementById("score").textContent=student+" — Your score: "+marks+" / 3";
+  document.getElementById("details").innerHTML=output;
+});
+</script>
+</body>
+</html>
